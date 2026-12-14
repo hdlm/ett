@@ -8,4 +8,7 @@ plugins {
 
     // KSP for Room/Koin
     alias(libs.plugins.ksp.kotlin) apply false
+
+    // Room Gradle plugin for schema export
+    alias(libs.plugins.androidx.room) apply false
 }
