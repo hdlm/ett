@@ -28,17 +28,14 @@ android {
         versionName = "0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables {
-            useSupportLibrary = true
-        }
+    }
 
-        testOptions {
-            unitTests {
-                isReturnDefaultValues = true
-                isIncludeAndroidResources = true
-            }
-            animationsDisabled = true
+    testOptions {
+        unitTests {
+            isReturnDefaultValues = true
+            isIncludeAndroidResources = true
         }
+        animationsDisabled = true
     }
 
     signingConfigs {
@@ -71,11 +68,9 @@ android {
 
     buildTypes {
         debug {
-            isDebuggable = true
             buildConfigField("boolean", "SAVE_DATA_TO_JSON", "true")
         }
         release {
-            isDebuggable = false
             buildConfigField("boolean", "SAVE_DATA_TO_JSON", "false")
             isMinifyEnabled = true
             isShrinkResources = true
@@ -117,10 +112,6 @@ dependencies {
     // --- app startup ---
     implementation(libs.appstartup)
 
-    // --- Reflection API module ---
-    implementation(platform(libs.kotlin.bom))
-    implementation(libs.kotlin.reflect)
-
     // --- UI & Jetpack Compose Stack ---
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.androidx.compose.full)
@@ -130,8 +121,7 @@ dependencies {
 
     // --- Persistence (Room, Datastore Preferences) ---
     implementation(libs.room.runtime)
-    api(libs.room.ktx)
-    implementation(libs.androidx.compose.material3) // Permite que las corrutinas de Room se propaguen a otros módulos si fuera necesario
+    implementation(libs.room.ktx)
     ksp(libs.room.compiler.ksp)
     implementation(libs.datastore.preferences)
 
@@ -165,7 +155,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit.runner)
     androidTestImplementation(libs.androidx.junit.rules)
     androidTestImplementation(libs.room.test)
-    androidTestImplementation(libs.workmanager.test)
 
     // --- Debug Tools ---
     debugImplementation(libs.androidx.ui.tooling)
@@ -175,16 +164,11 @@ dependencies {
 
 tasks.register("pipelineRelease") {
     group = "build"
-    description = "Assemble, Generates and signs the release App Bundle."
-    dependsOn("assembleRelease", "bundleRelease")
-
-    doLast {
-        println("Bundle Path: .\\app\\build\\outputs\\bundle\\release")
-    }
-}
-
-tasks.register("generateAndSignAppBundleRelease") {
-    group = "build"
     description = "Generates and signs the release App Bundle."
     dependsOn("bundleRelease")
+
+    val bundleDir = layout.buildDirectory.dir("outputs/bundle/release")
+    doLast {
+        println("Bundle Path: ${bundleDir.get().asFile.absolutePath}")
+    }
 }

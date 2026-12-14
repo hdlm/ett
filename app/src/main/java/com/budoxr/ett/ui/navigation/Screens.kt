@@ -35,11 +35,17 @@ sealed class Screens (
     object AboutScreen: Screens(route = "AboutScreen", titleResId = R.string.title_about_screen, Icons.Outlined.Info)
 
     companion object {
-        // Caches the sub-objects into an O(1) memory map on class loading phase
+        // Caches the sub-objects into an O(1) memory map on first access
         private val routeMap: Map<String, Screens> by lazy {
-            Screens::class.sealedSubclasses
-                .mapNotNull { it.objectInstance }
-                .associateBy { it.baseRoute }
+            listOf(
+                MonitorScreen,
+                ActivityScreen,
+                ActivityFormScreen,
+                ProgressChartScreen,
+                SettingScreen,
+                ManageBackupScreen,
+                AboutScreen
+            ).associateBy { it.baseRoute }
         }
 
         /**
