@@ -17,7 +17,7 @@ android {
     namespace = "com.budoxr.ett"
     compileSdk {
         version = release(AndroidSdk.TARGET) {
-            minorApiLevel = 0
+            minorApiLevel = 1
         }
     }
 
@@ -98,12 +98,19 @@ android {
     }
 
     packaging {
+        jniLibs {
+            keepDebugSymbols += setOf(
+                "**/libandroidx.graphics.path.so",
+                "**/libdatastore_shared_counter.so"
+            )
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
             excludes += "META-INF/LICENSE.md"
             excludes += "META-INF/LICENSE-notice.md"
         }
     }
+
 }
 
 dependencies {
