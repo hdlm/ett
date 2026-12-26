@@ -19,7 +19,7 @@ import com.squareup.moshi.JsonClass
 @JsonClass(generateAdapter = true)
 data class GroupActivityEntity(
     @PrimaryKey(autoGenerate = true)
-    @property:Json(name = "group_activity_id")
+    @param:Json(name = "group_activity_id")
     @ColumnInfo(name = "group_activity_id") val groupActivityId: Long? = null,
     val name: String,
 )

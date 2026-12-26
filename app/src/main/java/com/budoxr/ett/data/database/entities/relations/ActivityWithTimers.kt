@@ -15,12 +15,12 @@ import com.squareup.moshi.JsonClass
 @JsonClass(generateAdapter = true)
 data class ActivityWithTimers(
     @Embedded
-    @property:Json(name = "activity")
+    @param:Json(name = "activity")
     val activity: ActivityEntity,
     @Relation(
         parentColumn = "activity_id",
         entityColumn = "activity_id"
     )
-    @property:Json(name = "timers")
+    @param:Json(name = "timers")
     val timers: List<TimerTrackingEntity>
 )
